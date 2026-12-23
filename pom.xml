@@ -4,24 +4,24 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <!-- Spring Boot 4.0.7 — the Boot-4 org baseline (matches hugmesh-gateway:
+  <!-- Spring Boot 4.0.11 — the Boot-4 org baseline (matches hugmesh-gateway:
        "Spring Boot 4.0 / Spring Cloud 2025.1"; proven WebFlux + Casdoor reactive JWT
        resource server + GraalVM native on Java 25). This is the 2.x line; the 1.0.0
        (Spring Boot 3.5.5) line stays untouched for the already-merged BFFs. -->
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.0.7</version>
+    <version>4.0.11</version>
     <relativePath/>
   </parent>
 
   <groupId>net.hugmesh</groupId>
   <artifactId>hugmesh-parent</artifactId>
-  <version>2.10.0-beta.4</version>
+  <version>2.10.0-beta.5</version>
   <packaging>pom</packaging>
   <name>hugmesh-parent</name>
   <description>HugMesh ecosystem metapom (Boot-4 line): consolidates the
-    Spring Boot 4.0.7 / Spring Cloud 2025.1 / Java 25 reactive BFF baseline (WebFlux +
+    Spring Boot 4.0.11 / Spring Cloud 2025.1 / Java 25 reactive BFF baseline (WebFlux +
     Casdoor OAuth2 resource server + R2DBC/Liquibase + SpringDoc), shared
     dependencyManagement, pluginManagement, and GitLab Maven publishing.</description>
 

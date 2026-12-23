@@ -108,7 +108,7 @@ mechanism, the publish path is made real but unfired.
 
 ## What this repo needs to resolve, and from where
 
-Its own `<parent>` is `org.springframework.boot:spring-boot-starter-parent:4.0.7`, which is
+Its own `<parent>` is `org.springframework.boot:spring-boot-starter-parent:4.0.11`, which is
 on Maven Central. The one `net.hugmesh` artifact it needs is
 **`net.hugmesh:hugmesh-build-config`** (0.7.0-beta.1 today), and it needs it on a **plugin** classpath, not
 as a project dependency: `pom.xml`'s `maven-pmd-plugin`, `maven-checkstyle-plugin` and
