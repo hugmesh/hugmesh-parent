@@ -1,6 +1,6 @@
 # hugmesh-parent
 
-The HugMesh **metapom** (`packaging=pom`). It holds the shared Spring Boot 4.0.7 /
+The HugMesh **metapom** (`packaging=pom`). It holds the shared Spring Boot 4.0.11 /
 Spring Cloud 2025.1.2 / Java 25 reactive-BFF baseline. Every service repo inherits one
 set of starters, versions, plugins and publishing config instead of copying its own.
 
@@ -13,7 +13,7 @@ version:    2.10.0-beta.1
 packaging:  pom
 ```
 
-Itself a child of `org.springframework.boot:spring-boot-starter-parent:4.0.7`.
+Itself a child of `org.springframework.boot:spring-boot-starter-parent:4.0.11`.
 
 This is the **2.x / Boot-4 line**. `2.9.0-beta.1` is its first beta under the org beta
 scheme (`MAJOR.MINOR.PATCH-beta.N`); consumers move from 2.8.0 to it in their own PRs. The
@@ -133,7 +133,7 @@ reactive-BFF child repo, plus the CI jobs that publish it:
 
 ```mermaid
 flowchart TD
-    SBSP["spring-boot-starter-parent<br/>4.0.7"] --> SP["hugmesh-parent 2.10.0-beta.1<br/>(this repo, packaging=pom)"]
+    SBSP["spring-boot-starter-parent<br/>4.0.11"] --> SP["hugmesh-parent 2.10.0-beta.1<br/>(this repo, packaging=pom)"]
 
     SBC["hugmesh-build-config<br/>(PMD / Checkstyle / SpotBugs rulesets)"] -.->|"plugin classpath only,<br/>not a compile dependency"| SP
     SC["hugmesh-commons 2.3.0-beta.1"] -.->|"managed version"| SP
@@ -169,7 +169,7 @@ the common test dependencies. Keep only repo-specific dependencies (kafka, sshj,
 cassandra, icu4j, webauthn4j, s3, …), repo-specific properties and custom plugin
 configuration.
 
-The **gateway** (`hugmesh-gateway`) runs the same baseline (Spring Boot 4.0.7, Spring
+The **gateway** (`hugmesh-gateway`) runs the same baseline (Spring Boot 4.0.x, Spring
 Cloud 2025.1.2, Java 25) but does not parent off this metapom. Its `pom.xml` names
 `spring-boot-starter-parent` directly. This metapom is BFF-focused and would add
 Liquibase and Testcontainers scaffolding the gateway does not use. The gateway declares
@@ -201,7 +201,7 @@ the same machine resolve it offline.
 
 ## Current State
 
-- The metapom is **2.10.0-beta.1** on the Boot-4 baseline: Spring Boot 4.0.7,
+- The metapom is **2.10.0-beta.1** on the Boot-4 baseline: Spring Boot 4.0.11,
   Spring Cloud 2025.1.2, Java 25, `hugmesh-commons` 2.3.0-beta.1, `hugmesh-auth-core`
   2.7.0-beta.6 (managed only; `user-bff` and `admin-bff` take it from here and no
   longer pin it themselves). Measured 2026-11-19: every Maven consumer in the org
