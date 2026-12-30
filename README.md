@@ -22,7 +22,7 @@ legacy **1.0.0 / Spring Boot 3.5.5 line** is dead.
 ## What it provides
 
 - **Properties:** `java.version=25`, UTF-8 encoding, and pinned versions for
-  `hugmesh-commons` (2.3.0-beta.1), `hugmesh-auth-core` (2.7.0-beta.6, managed only),
+  `hugmesh-commons` (2.3.0-beta.4), `hugmesh-auth-core` (2.7.0-beta.7, managed only),
   `hugmesh-build-config` (0.7.0-beta.1, the analyser rulesets), the Spring Cloud release
   train (2025.1.2), SpringDoc
   (3.0.3, the Boot-4 / Spring Framework 7 line), Resilience4j (2.4.0, the Boot-4
@@ -136,7 +136,7 @@ flowchart TD
     SBSP["spring-boot-starter-parent<br/>4.0.11"] --> SP["hugmesh-parent 2.10.0-beta.1<br/>(this repo, packaging=pom)"]
 
     SBC["hugmesh-build-config<br/>(PMD / Checkstyle / SpotBugs rulesets)"] -.->|"plugin classpath only,<br/>not a compile dependency"| SP
-    SC["hugmesh-commons 2.3.0-beta.1"] -.->|"managed version"| SP
+    SC["hugmesh-commons 2.3.0-beta.4"] -.->|"managed version"| SP
 
     SP -->|"parent + inherited starters,<br/>test infra, analysis plugins"| BFF["Reactive BFF child repos<br/>(admin-bff-api, user-bff-api, mod-bff-api,<br/>federation-api, forum-bff-api, wiki-bff-api, ...)"]
 
@@ -202,8 +202,8 @@ the same machine resolve it offline.
 ## Current State
 
 - The metapom is **2.10.0-beta.1** on the Boot-4 baseline: Spring Boot 4.0.11,
-  Spring Cloud 2025.1.2, Java 25, `hugmesh-commons` 2.3.0-beta.1, `hugmesh-auth-core`
-  2.7.0-beta.6 (managed only; `user-bff` and `admin-bff` take it from here and no
+  Spring Cloud 2025.1.2, Java 25, `hugmesh-commons` 2.3.0-beta.4, `hugmesh-auth-core`
+  2.7.0-beta.7 (managed only; `user-bff` and `admin-bff` take it from here and no
   longer pin it themselves). Measured 2026-11-19: every Maven consumer in the org
   (the twelve BFF/API/library repos) declares `hugmesh-parent` 2.10.0-beta.1. The merged
   PRs on `hugmesh/hugmesh-parent` are #1, #3, #5 to #8 and #12 to #17. Older PR numbers in
@@ -213,10 +213,10 @@ the same machine resolve it offline.
   before anything was published.
 - This metapom carries **no application or auth code**. It pins versions, shared
   starters, plugins and publishing config. The org's shared security and tenancy code
-  lives in `hugmesh-commons` (`net.hugmesh.commons.*`; its beta is 2.3.0-beta.1,
+  lives in `hugmesh-commons` (`net.hugmesh.commons.*`; its beta is 2.3.0-beta.4,
   the version this metapom pins in `dependencyManagement`). The shared
   account/session/MFA/Casdoor-admin infrastructure lives in `hugmesh-auth-core` (beta
-  2.7.0-beta.6, managed here; depends on commons and on this parent; consumed by `user-bff` and
+  2.7.0-beta.7, managed here; depends on commons and on this parent; consumed by `user-bff` and
   `admin-bff`). Both are downstream of this baseline (they parent off it), not part of
   it. Do not mistake their artifact versions for the parent version they depend on.
 - Ecosystem auth model (context only; the consumer repos enforce it, not this one):
