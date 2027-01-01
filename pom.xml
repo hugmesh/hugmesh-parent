@@ -44,10 +44,6 @@
     <spring-cloud.version>2025.1.2</spring-cloud.version>
     <!-- SpringDoc: Boot-4 / Spring Framework 7 compatible line (3.x). -->
     <springdoc.version>3.0.3</springdoc.version>
-    <!-- The Swagger UI webjar springdoc serves. 5.32.2 (what springdoc 3.0.3 resolves) bundles
-         DOMPurify 3.3.2, which has two CVSS 10 findings; 5.36.0 bundles 3.4.17. Managed here so
-         every service picks it up through this parent. -->
-    <swagger-ui.webjar.version>5.36.0</swagger-ui.webjar.version>
     <!-- Resilience4j: the Boot-4 starter line. resilience4j-spring-boot4 (2.4.0)
          replaces the old resilience4j-spring-boot3 starter and provides the
          @CircuitBreaker / @RateLimiter annotation aspects on Spring Framework 7. -->
@@ -165,11 +161,6 @@
         <groupId>org.springdoc</groupId>
         <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
         <version>${springdoc.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.webjars</groupId>
-        <artifactId>swagger-ui</artifactId>
-        <version>${swagger-ui.webjar.version}</version>
       </dependency>
 
       <!-- Testcontainers BOM — Postgres/JUnit-Jupiter/R2DBC containers for the
